@@ -8,18 +8,21 @@ import {
   getApplications,
   getApplicationPDF,
   updateApplicationStatus,
-  debugFile
 } from "../controllers/applicationController.js";
 
 const router = express.Router();
 
-/* Upload folder */
+/* ---------------------------------------------------
+   UPLOADS DIRECTORY
+--------------------------------------------------- */
 const UPLOADS_DIR = path.join(process.cwd(), "uploads");
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
 
-/* Multer storage */
+/* ---------------------------------------------------
+   MULTER CONFIG
+--------------------------------------------------- */
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOADS_DIR),
   filename: (req, file, cb) =>
@@ -31,14 +34,13 @@ const storage = multer.diskStorage({
     ),
 });
 
-/* File filter */
 const fileFilter = (req, file, cb) => {
   const allowed = [
     "application/pdf",
     "image/jpeg",
     "image/jpg",
     "image/png",
-    "image/gif"
+    "image/gif",
   ];
   allowed.includes(file.mimetype)
     ? cb(null, true)
@@ -51,12 +53,12 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 },
 });
 
-/* Routes */
+/* ---------------------------------------------------
+   ROUTES
+--------------------------------------------------- */
 router.post("/", upload.single("resume"), createApplication);
 router.get("/", getApplications);
 router.get("/resume/:id", getApplicationPDF);
 router.put("/:id", updateApplicationStatus);
-router.get("/debug/:id", debugFile); // Add debug route
-
 
 export default router;

@@ -1,25 +1,28 @@
-// import mongoose from "mongoose";
-
-// const BlogSchema = new mongoose.Schema(
-//   {
-//     title: { type: String, required: true },
-//     content: { type: String, required: true }, // HTML content
-//     image: { type: String, required: true },
-//   },
-//   { timestamps: true }
-// );
-
-// export default mongoose.model("Blog", BlogSchema);
-// models/Blog.js
 import mongoose from "mongoose";
 
-const BlogSchema = new mongoose.Schema(
+const blogSchema = new mongoose.Schema(
   {
-    title: { type: String, required: true },
-    content: { type: String, required: true },
-    image: { type: String, required: true },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    content: {
+      type: String,
+      required: true,
+    },
+    image: {
+      type: String,
+      default: "",
+    },
+    // Remove slug field if it exists, or make it optional
+    slug: {
+      type: String,
+      unique: false, // Change from true to false
+      sparse: true, // Allows null values
+    },
   },
   { timestamps: true }
 );
 
-export default mongoose.model("Blog", BlogSchema);
+export default mongoose.model("Blog", blogSchema);
